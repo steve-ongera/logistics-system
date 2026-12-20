@@ -1,6 +1,6 @@
 const pool = require("../config/db");
 
-// GET /api/clients - list all clients
+// GET /api/clients
 const getClients = async (req, res, next) => {
   try {
     const result = await pool.query("SELECT * FROM clients ORDER BY id");
@@ -10,7 +10,7 @@ const getClients = async (req, res, next) => {
   }
 };
 
-// GET /api/clients/:id - get one client
+// GET /api/clients/:id
 const getClientById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -26,7 +26,7 @@ const getClientById = async (req, res, next) => {
   }
 };
 
-// POST /api/clients - create a client
+// POST /api/clients
 const createClient = async (req, res, next) => {
   try {
     const { name, contact_person, phone, email } = req.body;
@@ -48,7 +48,7 @@ const createClient = async (req, res, next) => {
   }
 };
 
-// PUT /api/clients/:id - update a client
+// PUT /api/clients/:id
 const updateClient = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -76,7 +76,7 @@ const updateClient = async (req, res, next) => {
   }
 };
 
-// DELETE /api/clients/:id - delete a client
+// DELETE /api/clients/:id
 const deleteClient = async (req, res, next) => {
   try {
     const { id } = req.params;
